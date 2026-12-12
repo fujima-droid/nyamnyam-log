@@ -17,7 +17,7 @@ def rakuten(q):
     if not aff:
         return url
     enc = u.quote(url, safe="")
-    return f"https://hb.afl.rakuten.co.jp/hgc/{aff}/?pc={enc}&m={enc}"
+    return f"https://hb.afl.rakuten.co.jp/ichiba/{aff}/?pc={enc}&link_type=text"
 
 pat2 = re.compile(r'<a href="[^"]*" class="shop-btn rakuten" data-q="([^"]+)"')
 
