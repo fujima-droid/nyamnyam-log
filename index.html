@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>냠냠ログ｜韓国食品・お取り寄せレビュー</title>
+  <meta name="description" content="韓国食品のおすすめ・実食レビュー・お取り寄せ情報を、わかりやすくお届けします。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo-chara.png" alt="">
+        <span class="logo-text">냠냠ログ</span>
+        <span class="logo-sub">韓国食品・<br>お取り寄せレビュー</span>
+      </a>
+      <p class="header-catch">韓国のグルメ・食品を<br>やさしくレビュー＆紹介 <span class="heart">♥</span></p>
+      <form class="search" action="https://www.google.com/search" method="get" target="_blank">
+        <span>🔍</span>
+        <input type="search" name="q" placeholder="気になる韓国食品を検索…">
+        <!-- 公開後、下の value をサイトのドメインに変えると、サイト内検索になります -->
+        <input type="hidden" name="as_sitesearch" value="">
+      </form>
+    </div>
+    <nav class="gnav">
+      <ul>
+        <li><a href="index.html" class="current"><span class="ico">🏠</span>ホーム</a></li>
+        <li><a href="#"><span class="ico">🍲</span>韓国食品</a></li>
+        <li><a href="#"><span class="ico">🍜</span>ラーメン</a></li>
+        <li><a href="#"><span class="ico">🍬</span>お菓子</a></li>
+        <li><a href="#"><span class="ico">🫙</span>調味料</a></li>
+        <li><a href="#"><span class="ico">☕</span>韓国カフェ</a></li>
+        <li><a href="#"><span class="ico">📖</span>買い方ガイド</a></li>
+        <li><a href="#ranking"><span class="ico">👑</span>ランキング</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== ヒーロー ===== -->
+    <section class="hero-wrap">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="hero-heart" style="left:18px;top:52px">♡</span>
+          <span class="hero-heart" style="right:8px;top:30px;font-size:18px">♥</span>
+          <h1>韓国のおいしいを、<br><span class="line2">やさしく紹介。</span></h1>
+          <p>韓国食品のおすすめ・実食レビュー・<br>お取り寄せ情報を、わかりやすくお届け！</p>
+        </div>
+        <div class="hero-img">
+          <img src="images/hero.png" alt="韓国料理をおいしそうに食べる女の子のイラスト">
+        </div>
+        <div class="hero-cards">
+          <a href="#ranking" class="hero-card">
+            <div class="ico">👑</div>
+            <h3>人気<br>ランキング</h3>
+            <p>今売れてる韓国食品！</p>
+            <img src="images/chara-ranking.png" alt="">
+          </a>
+          <a href="#" class="hero-card">
+            <div class="ico">🧺</div>
+            <h3>韓国スーパー<br>購入ガイド</h3>
+            <p>おすすめ店舗・買い方をやさしく解説！</p>
+            <img src="images/chara-shop.png" alt="">
+          </a>
+          <a href="#compare" class="hero-card">
+            <div class="ico">⚖️</div>
+            <h3>比較記事</h3>
+            <p>どれがいい？をわかりやすく比較！</p>
+            <img src="images/chara-compare.png" alt="">
+          </a>
+          <a href="#" class="hero-card">
+            <div class="ico">📖</div>
+            <h3>買い方ガイド</h3>
+            <p>通販・お取り寄せのコツを紹介！</p>
+            <img src="images/chara-guide.png" alt="">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 人気ランキング ===== -->
+    <section class="section" id="ranking">
+      <div class="sec-head">
+        <h2><span class="ico">👑</span>まずはコレ！定番の韓国食品</h2>
+        <span class="badge">はじめての韓国食品にえらばれやすい5つ</span>
+        <span class="pr-small">※プロモーションを含みます</span>
+        
+      </div>
+      <div class="rank-slider">
+        <button class="slide-btn prev" aria-label="前へ" onclick="slide(-1)">‹</button>
+        <div class="rank-track" id="rankTrack">
+
+          <!-- ▼ ランキングカード（コピーして増やせます） -->
+          <article class="rank-card">
+            <span class="rank-no r1">1</span>
+            <div class="rank-body">
+              <div class="rank-img">🍜</div>
+              <div>
+                <h3>辛ラーメン<br>（袋麺）</h3>
+                <p class="desc">韓国ラーメンの定番！ピリ辛でくせになるおいしさ。</p>
+              </div>
+            </div>
+            <div class="card-btns">
+              <a href="#" class="btn-line">詳細を見る</a>
+              <a href="https://search.rakuten.co.jp/search/mall/%E8%BE%9B%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E8%A2%8B%E9%BA%BA/" data-q="辛ラーメン 袋麺" class="btn-fill" rel="nofollow sponsored noopener" target="_blank">楽天で見る</a>
+            </div>
+          </article>
+          <!-- ▲ ランキングカードここまで -->
+
+          <article class="rank-card">
+            <span class="rank-no r2">2</span>
+            <div class="rank-body">
+              <div class="rank-img">🌶️</div>
+              <div>
+                <h3>トッポッキソース<br>（韓国屋台風）</h3>
+                <p class="desc">おうちで簡単！本格トッポッキが作れる人気のソース。</p>
+              </div>
+            </div>
+            <div class="card-btns">
+              <a href="#" class="btn-line">詳細を見る</a>
+              <a href="https://search.rakuten.co.jp/search/mall/%E3%83%88%E3%83%83%E3%83%9D%E3%83%83%E3%82%AD%E3%82%BD%E3%83%BC%E3%82%B9/" data-q="トッポッキソース" class="btn-fill" rel="nofollow sponsored noopener" target="_blank">楽天で見る</a>
+            </div>
+          </article>
+
+          <article class="rank-card">
+            <span class="rank-no r3">3</span>
+            <div class="rank-body">
+              <div class="rank-img">🥬</div>
+              <div>
+                <h3>宗家（チョンカ）<br>キムチ</h3>
+                <p class="desc">本場の味！ほどよい辛さと深い旨み。</p>
+              </div>
+            </div>
+            <div class="card-btns">
+              <a href="#" class="btn-line">詳細を見る</a>
+              <a href="https://search.rakuten.co.jp/search/mall/%E5%AE%97%E5%AE%B6%20%E3%82%AD%E3%83%A0%E3%83%81/" data-q="宗家 キムチ" class="btn-fill" rel="nofollow sponsored noopener" target="_blank">楽天で見る</a>
+            </div>
+          </article>
+
+          <article class="rank-card">
+            <span class="rank-no rn">4</span>
+            <div class="rank-body">
+              <div class="rank-img">🍙</div>
+              <div>
+                <h3>韓国のり<br>（味付けのり）</h3>
+                <p class="desc">ごはんのおともに！パリッと香ばしい定番の韓国のり。</p>
+              </div>
+            </div>
+            <div class="card-btns">
+              <a href="#" class="btn-line">詳細を見る</a>
+              <a href="https://search.rakuten.co.jp/search/mall/%E9%9F%93%E5%9B%BD%E3%81%AE%E3%82%8A/" data-q="韓国のり" class="btn-fill" rel="nofollow sponsored noopener" target="_blank">楽天で見る</a>
+            </div>
+          </article>
+
+          <article class="rank-card">
+            <span class="rank-no rn">5</span>
+            <div class="rank-body">
+              <div class="rank-img">🍌</div>
+              <div>
+                <h3>バナナウユ<br>（バナナ牛乳）</h3>
+                <p class="desc">韓国の国民的ドリンク！やさしい甘さでごくごく飲める♪</p>
+              </div>
+            </div>
+            <div class="card-btns">
+              <a href="#" class="btn-line">詳細を見る</a>
+              <a href="https://search.rakuten.co.jp/search/mall/%E3%83%90%E3%83%8A%E3%83%8A%E7%89%9B%E4%B9%B3%20%E9%9F%93%E5%9B%BD/" data-q="バナナ牛乳 韓国" class="btn-fill" rel="nofollow sponsored noopener" target="_blank">楽天で見る</a>
+            </div>
+          </article>
+
+        </div>
+        <button class="slide-btn next" aria-label="次へ" onclick="slide(1)">›</button>
+      </div>
+    </section>
+
+    <!-- ===== 4カラム ===== -->
+    <section class="section">
+      <div class="four-col">
+
+        <!-- カテゴリー -->
+        <div>
+          <div class="col-head"><span class="ico">🏷️</span><h2>カテゴリーから探す</h2></div>
+          <div class="cat-grid">
+            <a href="#" class="cat-tile"><span class="ico">🍲</span>韓国食品<br>（総合）</a>
+            <a href="#" class="cat-tile"><span class="ico">🍜</span>ラーメン</a>
+            <a href="#" class="cat-tile"><span class="ico">🍬</span>お菓子</a>
+            <a href="#" class="cat-tile"><span class="ico">🫙</span>調味料</a>
+            <a href="#" class="cat-tile"><span class="ico">🧋</span>韓国カフェ<small>（ドリンク・スイーツ）</small></a>
+            <a href="#" class="cat-tile"><span class="ico">🛒</span>買い方ガイド</a>
+          </div>
+          <a href="#" class="pill-link">すべてのカテゴリーを見る</a>
+        </div>
+
+        <!-- 新着レビュー -->
+        <div>
+          <div class="col-head"><span class="ico">✏️</span><h2>新着記事</h2><a href="#" class="more">もっと見る</a></div>
+          <div class="panel">
+            <a href="#" class="review-item">
+              <div class="thumb">🔥</div>
+              <div>
+                <span class="d">準備中<span class="new">NEW</span></span>
+                <div class="t">ブルダック（カルボ）はどんな味？辛さ・食べ方・アレンジをやさしく解説</div>
+              </div>
+            </a>
+            <a href="#" class="review-item">
+              <div class="thumb">🍙</div>
+              <div>
+                <span class="d">準備中</span>
+                <div class="t">韓国のりの選び方｜人気5種を味つけ・量・コスパでくらべてみた</div>
+              </div>
+            </a>
+            <a href="#" class="review-item">
+              <div class="thumb">🌶️</div>
+              <div>
+                <span class="d">準備中</span>
+                <div class="t">トッポッキソースで作る！おうちで簡単・本格トッポッキのレシピ</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- 実際に食べてよかった商品 -->
+        <div>
+          <div class="col-head"><span class="ico">💗</span><h2>냠냠のイチオシ</h2></div>
+          <p class="col-lead">おうち韓国ごはんを始めるならコレ！</p>
+          <div class="panel">
+            <div class="pick">
+              <div class="pick-img"><span class="pick-ribbon">イチオシ♡</span>🧀</div>
+              <div>
+                <h3>チーズトッポッキセット<small>（トッポッキ＋ソース＋チーズ）</small></h3>
+                <p>もっちもちとろ〜りチーズでお店の味！おうち韓国グルメの定番♡</p>
+              </div>
+            </div>
+            <div class="pick-foot">
+              <a href="#" class="btn-line">詳細を見る</a>
+              <a href="https://search.rakuten.co.jp/search/mall/%E3%83%81%E3%83%BC%E3%82%BA%E3%83%88%E3%83%83%E3%83%9D%E3%83%83%E3%82%AD%20%E3%82%BB%E3%83%83%E3%83%88/" data-q="チーズトッポッキ セット" class="btn-fill" rel="nofollow sponsored noopener" target="_blank">楽天で見る</a>
+              <img src="images/chara-guide.png" alt="">
+            </div>
+          </div>
+        </div>
+
+        <!-- 比較記事 -->
+        <div id="compare">
+          <div class="col-head"><span class="ico">⚖️</span><h2>比較記事</h2><a href="#" class="more">もっと見る</a></div>
+          <div class="panel">
+            <a href="shin-vs-buldak.html" class="vs-item">
+              <div class="vs-imgs">
+                <div class="p">🍜</div><span class="vs">VS</span><div class="p">🔥</div>
+                <span class="n">辛ラーメン</span><span></span><span class="n">ブルダック</span>
+              </div>
+              <div>
+                <div class="t">辛ラーメンとブルダック、どっちがおすすめ？味・辛さ・人気を徹底比較！</div>
+                <span class="d">2026.12.13</span>
+              </div>
+            </a>
+            <a href="#" class="vs-item">
+              <div class="vs-imgs">
+                <div class="p">🥬</div><span class="vs">VS</span><div class="p">🥬</div>
+                <span class="n"></span><span></span><span class="n"></span>
+              </div>
+              <div>
+                <div class="t">市販キムチ3ブランドをくらべてみた！辛さ・量・コスパのちがい</div>
+                <span class="d">準備中</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== 購入ガイドバナー ===== -->
+    <a href="#" class="guide-banner">
+      <img src="images/chara-banner.png" alt="">
+      <h2>🛒 韓国スーパー購入ガイド</h2>
+      <p>おすすめの通販サイト・買い方のコツ・<br>お得に買う方法をやさしく解説！</p>
+      <div class="deco">📦</div>
+      <div class="arrow">›</div>
+    </a>
+
+  </main>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-logo">냠냠ログ</div>
+      <div class="footer-links">
+        <a href="about.html">運営者情報</a>
+        <a href="privacy.html">プライバシーポリシー・免責事項</a>
+      </div>
+      <div class="sns-links">
+        <a href="https://x.com/Wnk91I8g4H73144" target="_blank" rel="noopener">𝕏（旧Twitter）</a>
+        <a href="https://www.instagram.com/nyam.nyambap/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p class="disclaimer">Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。当サイトは楽天アフィリエイト、A8.net等のアフィリエイトプログラムに参加しています。</p>
+      <p>&copy; 2026 냠냠ログ</p>
+    </div>
+  </footer>
+
+  <script>
+    // ランキングの左右ボタン
+    function slide(dir) {
+      const t = document.getElementById('rankTrack');
+      const card = t.querySelector('.rank-card');
+      t.scrollBy({ left: dir * (card.offsetWidth + 14), behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
