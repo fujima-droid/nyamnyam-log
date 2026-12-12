@@ -1,0 +1,30 @@
+name: Xに自動投稿
+on:
+  push:
+    branches: [main]
+    paths: ["sns/queue.json"]
+  schedule:
+    - cron: "0 3,11 * * *"   # 日本時間 12時・20時に、未投稿があれば1件ずつ投稿
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests-oauthlib
+      - run: python tools/post_x.py
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+      - name: 投稿の記録を保存
+        run: |
+          git config user.name "nyamnyam-bot"
+          git config user.email "nyamnyam-bot@users.noreply.github.com"
+          git add sns/posted.json
+          git diff --cached --quiet || (git commit -m "X投稿の記録を更新" && git push)
