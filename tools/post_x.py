@@ -18,7 +18,11 @@ if not todo:
     print("投稿するものはありません"); sys.exit(0)
 
 item = todo[0]
-text = item["text"] + ("\n" + item["url"] if item.get("url") else "")
+# URL入りの投稿は料金が高い（1件 約$0.20、URLなしは約$0.015）ため、URLは入れない。
+# 記事へはプロフィールのリンクから来てもらう。config.json で x_include_url を true にすると入れる。
+cfg = json.loads((ROOT / "config.json").read_text())
+with_url = cfg.get("x_include_url", False) and item.get("url")
+text = item["text"] + ("\n" + item["url"] if with_url else "")
 s = OAuth1Session(*keys)
 r = s.post("https://api.x.com/2/tweets", json={"text": text})
 print(r.status_code, r.text)
