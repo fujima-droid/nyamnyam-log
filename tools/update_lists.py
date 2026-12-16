@@ -13,7 +13,7 @@ new = ""
 for i, a in enumerate(arts[:4]):
     badge = '<span class="new">NEW</span>' if i == 0 else ""
     new += f'''            <a href="{a['file']}" class="review-item">
-              <div class="thumb">{a.get('icon','📝')}</div>
+              <div class="thumb"><img src="images/icons/{a.get('icon','pencil')}.svg" alt=""></div>
               <div>
                 <span class="d">{a['date'].replace('-', '.')}{badge}</span>
                 <div class="t">{a['title']}</div>
