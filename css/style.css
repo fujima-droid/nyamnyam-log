@@ -484,3 +484,15 @@ html, body { overflow-x: clip; }
 .f-more:hover { background: var(--pink-soft); }
 .gnav a { padding: 4px 14px; }
 .gnav li + li::before { margin-right: 8px; }
+
+/* ===== 40〜60代向け：読みやすさ調整 ===== */
+body { font-size: 17px; }
+.article { font-size: 17px; line-height: 1.95; }
+.article p, .article li { font-size: 17px; }
+.post-meta, .breadcrumb { font-size: 13px; }
+.shop-btn { font-size: 16px; padding: 13px 14px; }
+.btn-fill, .btn-line { font-size: 13.5px; padding: 8px 6px; }
+.f-card p, .rank-card .desc { font-size: 13px; }
+.f-card h3 { font-size: 16px; }
+.chips button { font-size: 15px; padding: 8px 16px; }
+.hero-text p { font-size: 17px; }

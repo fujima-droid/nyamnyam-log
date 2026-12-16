@@ -1,10 +1,7 @@
 name: Xに自動投稿
 on:
-  push:
-    branches: [main]
-    paths: ["sns/queue.json"]
   schedule:
-    - cron: "0 3,11 * * *"   # 日本時間 12時・20時に、未投稿があれば1件ずつ投稿
+    - cron: "0 11 * * *"   # 日本時間 20時に、未投稿があれば1件投稿（1日1回）
   workflow_dispatch:
 permissions:
   contents: write
