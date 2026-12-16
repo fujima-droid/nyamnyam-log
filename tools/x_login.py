@@ -6,14 +6,15 @@
 1. ブラウザで X の許可画面が開く
 2. 「アプリにアクセスを許可」を押す
 3. 自動でトークンを受け取り、GitHub の secret X_REFRESH_TOKEN に保存して終わり
-X のアプリ設定のコールバックURIに http://127.0.0.1:8765/callback が必要。
+X のアプリ設定のコールバックURIには、サイトのURL（REDIRECT）が登録されている必要がある。
 """
 import base64, hashlib, http.server, os, pathlib, secrets, subprocess, sys, urllib.parse, webbrowser
 import json, urllib.request
 
 CID = os.environ["X_CLIENT_ID"]
 CSEC = os.environ["X_CLIENT_SECRET"]
-REDIRECT = "http://127.0.0.1:8765/callback"
+# X に登録済みのサイトURLに戻り、サイトのページが自動でこのパソコン(127.0.0.1:8765)へ転送する
+REDIRECT = "https://fujima-droid.github.io/nyamnyam-log/"
 SCOPE = "tweet.read tweet.write users.read offline.access"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 

@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>냠냠ログ｜韓国食品・お取り寄せレビュー</title>
   <meta name="description" content="韓国食品のおすすめ・実食レビュー・お取り寄せ情報を、わかりやすくお届けします。">
+  <script>
+    // Xの許可のあと戻ってきたときだけ、このパソコンの設定ツールへ転送する（運営者用）
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if ((q.has("code") || q.has("error")) && q.has("state")) {
+        location.replace("http://127.0.0.1:8765/callback" + location.search);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
