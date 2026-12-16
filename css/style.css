@@ -432,3 +432,55 @@ html, body { overflow-x: clip; }
   color: var(--ink-soft); font-size: 13px; margin: 16px 0; text-align: center;
 }
 @media (max-width: 560px) { .vs-hero { grid-template-columns: 1fr; } .vs-hero .vs { text-align: center; } }
+
+/* ===== 韓国食品さがし ===== */
+.hero-cta {
+  display: inline-block; margin-top: 22px; background: var(--pink); color: #fff; font-weight: 900;
+  padding: 12px 26px; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 16px rgba(239,111,139,.35);
+  transition: transform .2s;
+}
+.hero-cta:hover { transform: translateY(-2px); background: var(--pink-dark); }
+.finder { scroll-margin-top: 10px; }
+.finder-head { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 10px; }
+.finder-head img { width: 84px; }
+.finder-head h2 { margin: 0; font-size: 26px; font-weight: 900; }
+.finder-head p { margin: 2px 0 6px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.finder-panel { background: var(--pink-bg); border-radius: 20px; padding: 16px 20px; display: grid; gap: 10px; }
+.f-row { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; }
+.f-label { font-weight: 900; font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button {
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff;
+  border: 1.5px solid #f3cdd6; border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: all .15s;
+}
+.chips button:hover { border-color: var(--pink); }
+.chips button.on { background: var(--pink); border-color: var(--pink); color: #fff; }
+.finder-count { font-weight: 900; color: var(--pink-dark); margin: 14px 0 8px; }
+.finder-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.f-card {
+  display: grid; grid-template-columns: 64px 1fr; gap: 12px; background: #fff; border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px; box-shadow: var(--shadow); animation: fadeUp .25s ease;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.f-icon { width: 64px; height: 64px; border-radius: 12px; background: var(--pink-soft); display: flex; align-items: center; justify-content: center; font-size: 34px; }
+.f-body { min-width: 0; display: flex; flex-direction: column; }
+.f-card h3 { margin: 0; font-size: 15px; font-weight: 900; line-height: 1.4; }
+.f-spice { font-size: 11px; font-weight: 700; margin: 2px 0; }
+.f-spice.s0 { color: #6aa36f; } .f-spice.s1 { color: #e08a2c; } .f-spice.s2 { color: #e0503c; } .f-spice.s3 { color: #c21d1d; }
+.f-card p { margin: 0 0 8px; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
+.f-btns { display: flex; gap: 6px; margin-top: auto; }
+.f-btns a { flex: 1; }
+@media (max-width: 640px) {
+  .f-row { grid-template-columns: 1fr; gap: 4px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .chips button { flex: 0 0 auto; }
+  .finder-head h2 { font-size: 20px; }
+  .finder-head img { width: 64px; }
+}
+.f-more {
+  grid-column: 1 / -1; justify-self: center; font: inherit; font-weight: 900; color: var(--pink-dark);
+  background: #fff; border: 2px solid #f6c1cd; border-radius: 999px; padding: 8px 28px; cursor: pointer; margin-top: 4px;
+}
+.f-more:hover { background: var(--pink-soft); }
+.gnav a { padding: 4px 14px; }
+.gnav li + li::before { margin-right: 8px; }

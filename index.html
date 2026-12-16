@@ -31,6 +31,7 @@
     <nav class="gnav">
       <ul>
         <li><a href="index.html" class="current"><span class="ico">🏠</span>ホーム</a></li>
+        <li><a href="#finder"><span class="ico">🔍</span>さがす</a></li>
         <li><a href="#"><span class="ico">🍲</span>韓国食品</a></li>
         <li><a href="#"><span class="ico">🍜</span>ラーメン</a></li>
         <li><a href="#"><span class="ico">🍬</span>お菓子</a></li>
@@ -51,7 +52,8 @@
           <span class="hero-heart" style="left:18px;top:52px">♡</span>
           <span class="hero-heart" style="right:8px;top:30px;font-size:18px">♥</span>
           <h1>韓国のおいしいを、<br><span class="line2">やさしく紹介。</span></h1>
-          <p>韓国食品のおすすめ・実食レビュー・<br>お取り寄せ情報を、わかりやすくお届け！</p>
+          <p>韓国食品のおすすめ・選び方・<br>お取り寄せ情報を、わかりやすくお届け！</p>
+          <a href="#finder" class="hero-cta">🔍 3秒で韓国食品をさがす</a>
         </div>
         <div class="hero-img">
           <img src="images/hero.png" alt="韓国料理をおいしそうに食べる女の子のイラスト">
@@ -83,6 +85,51 @@
           </a>
         </div>
       </div>
+    </section>
+
+    <!-- ===== 韓国食品さがし ===== -->
+    <section class="section finder" id="finder">
+      <div class="finder-head">
+        <img src="images/chara-shop.png" alt="">
+        <div>
+          <h2>3秒でみつかる！韓国食品さがし</h2>
+          <p>気になるボタンを押すだけで、ぴったりの韓国食品が出てきます♪</p>
+        </div>
+      </div>
+      <div class="finder-panel">
+        <div class="f-row"><span class="f-label">ジャンル</span>
+          <div class="chips" data-key="cat">
+            <button class="on" data-v="all">すべて</button>
+            <button data-v="ramen">🍜 ラーメン</button>
+            <button data-v="snack">🍬 お菓子</button>
+            <button data-v="sauce">🫙 調味料</button>
+            <button data-v="side">🍙 ごはんのお供</button>
+            <button data-v="drink">🧋 ドリンク</button>
+          </div>
+        </div>
+        <div class="f-row"><span class="f-label">辛さ</span>
+          <div class="chips" data-key="spice">
+            <button class="on" data-v="all">どれでも</button>
+            <button data-v="0">🍼 辛くない</button>
+            <button data-v="1">🌶️ ピリ辛</button>
+            <button data-v="2">🌶️🌶️ 辛い</button>
+            <button data-v="3">🔥 激辛</button>
+          </div>
+        </div>
+        <div class="f-row"><span class="f-label">こんなとき</span>
+          <div class="chips" data-key="scene">
+            <button class="on" data-v="all">どれでも</button>
+            <button data-v="first">🔰 はじめて</button>
+            <button data-v="home">🍚 おうちごはん</button>
+            <button data-v="snack">🍻 おつまみ・おやつ</button>
+            <button data-v="gift">🎁 ギフト</button>
+            <button data-v="stock">📦 まとめ買い</button>
+          </div>
+        </div>
+      </div>
+      <p class="finder-count"></p>
+      <div class="finder-results"></div>
+      <p class="pr-small" style="text-align:right">※プロモーションを含みます</p>
     </section>
 
     <!-- ===== 人気ランキング ===== -->
@@ -303,6 +350,7 @@
     </div>
   </footer>
 
+  <script src="js/finder.js"></script>
   <script>
     // ランキングの左右ボタン
     function slide(dir) {
