@@ -33,7 +33,10 @@ posted_path = ROOT / "sns/posted.json"
 posted = json.loads(posted_path.read_text())
 done = {p["id"] for p in posted}
 todo = [q for q in queue if q["id"] not in done]
-if not todo:
+import datetime
+jst_today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+need_metrics = (jst_today.weekday() == 6 or os.environ.get("FORCE_METRICS")) and posted
+if not todo and not need_metrics:
     print("投稿するものはありません"); sys.exit(0)
 
 # 1) トークンを更新（新しいリフレッシュトークンはすぐ保存する）
@@ -49,6 +52,23 @@ if tok.get("refresh_token"):
 scope = tok.get("scope", "")
 if "tweet.write" not in scope:
     print("このトークンには投稿の権限(tweet.write)がありません。scope:", scope); sys.exit(1)
+
+# 1.5) 週1回（日曜）、最近の投稿の反応を記録する（PDCAのC）
+if need_metrics:
+    ids = [p["tweet_id"] for p in posted[-20:]]
+    mr = requests.get("https://api.x.com/2/tweets", params={"ids": ",".join(ids), "tweet.fields": "public_metrics,created_at"},
+                      headers={"Authorization": f"Bearer {tok['access_token']}"}, timeout=30)
+    print("反応の取得:", mr.status_code)
+    if mr.status_code == 200:
+        mpath = ROOT / "sns/metrics.json"
+        hist = json.loads(mpath.read_text()) if mpath.exists() else []
+        id2key = {p["tweet_id"]: p["id"] for p in posted}
+        for t in mr.json().get("data", []):
+            hist.append({"date": jst_today.strftime("%Y-%m-%d"), "id": id2key.get(t["id"]), "tweet_id": t["id"],
+                         "created_at": t.get("created_at"), **t.get("public_metrics", {})})
+        mpath.write_text(json.dumps(hist, ensure_ascii=False, indent=2) + "\n")
+if not todo:
+    sys.exit(0)
 
 # 2) 投稿（URLなし：料金が安いため。config.json の x_include_url で切りかえ）
 item = todo[0]

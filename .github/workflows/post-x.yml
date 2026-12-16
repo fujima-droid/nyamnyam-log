@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: post-x        # トークンを同時に使わないように、1つずつ実行
   cancel-in-progress: false
@@ -27,5 +28,13 @@ jobs:
         run: |
           git config user.name "nyamnyam-bot"
           git config user.email "nyamnyam-bot@users.noreply.github.com"
-          git add sns/posted.json sns/x_state.enc 2>/dev/null || true
+          git add sns/posted.json sns/x_state.enc sns/metrics.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "X投稿の記録を更新" && git pull --rebase -q && git push)
+      - name: 失敗したらGitHubで通知する
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "【要確認】Xの自動投稿が失敗しました" --assignee fujima-droid --body "Xへの自動投稿が失敗しました。Claudeに「Xの投稿が失敗した」と伝えてください。
+          （よくある原因：Xのクレジット残高が0、または許可の期限切れ）
+          ログ: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
