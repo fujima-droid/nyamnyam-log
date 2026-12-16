@@ -35,13 +35,17 @@ class H(http.server.BaseHTTPRequestHandler):
             self.send_response(404); self.end_headers(); return
         msg = "うまくいきませんでした。Claude に知らせてください。"
         if q.get("state", [""])[0] == state and "code" in q:
-            body = urllib.parse.urlencode({"grant_type": "authorization_code", "code": q["code"][0],
-                                           "redirect_uri": REDIRECT, "code_verifier": verifier, "client_id": CID}).encode()
-            req = urllib.request.Request("https://api.x.com/2/oauth2/token", data=body, method="POST")
-            req.add_header("Content-Type", "application/x-www-form-urlencoded")
-            req.add_header("Authorization", "Basic " + base64.b64encode(f"{CID}:{CSEC}".encode()).decode())
+            form = {"grant_type": "authorization_code", "code": q["code"][0],
+                    "redirect_uri": REDIRECT, "code_verifier": verifier, "client_id": CID}
             try:
-                tok = json.loads(urllib.request.urlopen(req, timeout=30).read())
+                # Python の証明書設定に左右されないよう、macOS の curl で通信する
+                args = ["curl", "-s", "-u", f"{CID}:{CSEC}", "https://api.x.com/2/oauth2/token"]
+                for k, v in form.items():
+                    args += ["--data-urlencode", f"{k}={v}"]
+                out = subprocess.run(args, capture_output=True, check=True, timeout=30).stdout
+                tok = json.loads(out)
+                if "access_token" not in tok:
+                    raise RuntimeError(out.decode()[:300])
                 result["scope"] = tok.get("scope", "")
                 if tok.get("refresh_token") and "tweet.write" in result["scope"]:
                     subprocess.run(["gh", "secret", "set", "X_REFRESH_TOKEN"], input=tok["refresh_token"].encode(),
