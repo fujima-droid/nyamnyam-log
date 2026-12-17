@@ -1,11 +1,37 @@
 [
   {
+    "file": "guide.html",
+    "title": "韓国食品はどこで買える？近くにお店がなくても大丈夫な買い方ガイド",
+    "short": "韓国食品はどこで買える？買い方ガイド",
+    "date": "2026-12-17",
+    "pillar": "買い方ガイド",
+    "icon": "cart",
+    "cats": [
+      "guide"
+    ]
+  },
+  {
+    "file": "kimchi-guide.html",
+    "title": "市販キムチの選び方。韓国のキムチと日本のキムチのちがい、酸っぱくなったときの楽しみ方",
+    "short": "市販キムチの選び方",
+    "date": "2026-12-17",
+    "pillar": "選び方",
+    "icon": "cabbage",
+    "cats": [
+      "sauce",
+      "compare"
+    ]
+  },
+  {
     "file": "korean-skin.html",
     "title": "韓国の人はなぜ肌がきれい？よく言われる理由と、おうちでまねできる習慣",
     "short": "韓国の人はなぜ肌がきれい？",
     "date": "2026-12-16",
     "pillar": "豆知識",
-    "icon": "sparkle"
+    "icon": "sparkle",
+    "cats": [
+      "trivia"
+    ]
   },
   {
     "file": "shin-vs-buldak.html",
@@ -13,6 +39,10 @@
     "short": "辛ラーメンとブルダック、どっちがおすすめ？",
     "date": "2026-12-13",
     "pillar": "選び方",
-    "icon": "ramen"
+    "icon": "ramen",
+    "cats": [
+      "ramen",
+      "compare"
+    ]
   }
 ]

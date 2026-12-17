@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fujima-droid.github.io/nyamnyam-log/</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/guide.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/kimchi-guide.html</loc></url>
   <url><loc>https://fujima-droid.github.io/nyamnyam-log/korean-skin.html</loc></url>
   <url><loc>https://fujima-droid.github.io/nyamnyam-log/shin-vs-buldak.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/category-food.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/category-ramen.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/category-snack.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/category-sauce.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/category-cafe.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/category-trivia.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/category-compare.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/category-guide.html</loc></url>
+  <url><loc>https://fujima-droid.github.io/nyamnyam-log/articles.html</loc></url>
   <url><loc>https://fujima-droid.github.io/nyamnyam-log/about.html</loc></url>
   <url><loc>https://fujima-droid.github.io/nyamnyam-log/privacy.html</loc></url>
 </urlset>

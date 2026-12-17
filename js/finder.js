@@ -32,7 +32,7 @@ const PRODUCTS = [
 
   // ごはんのお供・惣菜
   { name: "韓国のり", cat: "side", spice: 0, scenes: ["first", "home", "stock", "gift"], icon: "onigiri", desc: "ごま油と塩の香ばしい味つけのり。", q: "韓国のり" },
-  { name: "宗家（チョンカ）キムチ", cat: "side", spice: 2, scenes: ["first", "home"], icon: "cabbage", desc: "韓国の人気キムチブランド。", q: "宗家 キムチ" },
+  { name: "宗家（チョンガ）キムチ", cat: "side", spice: 2, scenes: ["first", "home"], icon: "cabbage", desc: "韓国の人気キムチブランド。選び方は記事で解説。", q: "宗家 キムチ", link: "kimchi-guide.html" },
   { name: "チーズトッポッキセット", cat: "side", spice: 1, scenes: ["first", "home"], icon: "cheese", desc: "もち・ソース・チーズがセット。材料いらず。", q: "チーズトッポッキ セット" },
   { name: "チャンジャ", cat: "side", spice: 2, scenes: ["snack", "home"], icon: "bottle", desc: "たらの内臓の塩辛。お酒のおつまみに。", q: "チャンジャ" },
   { name: "チュクミポックム（イイダコ炒め）", cat: "side", spice: 3, scenes: ["home", "gift"], icon: "soup", desc: "イイダコのコチュジャン炒め。冷凍のお取り寄せ。", q: "チュクミ ポックム" },
@@ -52,6 +52,24 @@ function rakutenLink(q) {
   return `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFF}/?pc=${enc}&link_type=text`;
 }
 
+
+// 商品カード1枚分のHTML（トップのさがす・カテゴリーページで共通）
+function productCard(p) {
+  return `
+      <article class="f-card">
+        <div class="f-icon"><img src="images/icons/${p.icon}.svg" alt=""></div>
+        <div class="f-body">
+          <h3>${p.name}</h3>
+          <span class="f-spice s${p.spice}">${p.spice ? '<img src="images/icons/chili.svg" alt="">'.repeat(p.spice) : '<img src="images/icons/milk.svg" alt="">'} ${SPICE_LABEL[p.spice]}</span>
+          <p>${p.desc}</p>
+          <div class="f-btns">
+            ${p.link ? `<a href="${p.link}" class="btn-line">記事を読む</a>` : ""}
+            <a href="${rakutenLink(p.q)}" class="btn-fill" rel="nofollow sponsored noopener" target="_blank">楽天で見る</a>
+          </div>
+        </div>
+      </article>`;
+}
+
 (function () {
   const root = document.getElementById("finder");
   if (!root) return;
@@ -68,19 +86,7 @@ function rakutenLink(q) {
     );
     count.textContent = hits.length ? `${hits.length}件みつかりました♪` : "ぴったりの商品がありませんでした…条件をひとつ外してみてね";
     const shown = state.all ? hits : hits.slice(0, LIMIT);
-    list.innerHTML = shown.map(p => `
-      <article class="f-card">
-        <div class="f-icon"><img src="images/icons/${p.icon}.svg" alt=""></div>
-        <div class="f-body">
-          <h3>${p.name}</h3>
-          <span class="f-spice s${p.spice}">${p.spice ? '<img src="images/icons/chili.svg" alt="">'.repeat(p.spice) : '<img src="images/icons/milk.svg" alt="">'} ${SPICE_LABEL[p.spice]}</span>
-          <p>${p.desc}</p>
-          <div class="f-btns">
-            ${p.link ? `<a href="${p.link}" class="btn-line">記事を読む</a>` : ""}
-            <a href="${rakutenLink(p.q)}" class="btn-fill" rel="nofollow sponsored noopener" target="_blank">楽天で見る</a>
-          </div>
-        </div>
-      </article>`).join("") +
+    list.innerHTML = shown.map(productCard).join("") +
       (hits.length > shown.length ? `<button class="f-more">もっと見る（あと${hits.length - shown.length}件）</button>` : "");
     const more = list.querySelector(".f-more");
     if (more) more.onclick = () => { state.all = true; render(); };
@@ -99,3 +105,10 @@ function rakutenLink(q) {
   });
   render();
 })();
+
+// カテゴリーページ：<div class="finder-results cat-products" data-cats="ramen,side"> に商品を並べる
+document.querySelectorAll(".cat-products").forEach(box => {
+  const cats = box.dataset.cats.split(",");
+  const hits = PRODUCTS.filter(p => cats.includes("all") || cats.includes(p.cat));
+  box.innerHTML = hits.map(productCard).join("");
+});

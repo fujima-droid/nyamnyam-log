@@ -86,5 +86,27 @@
       "chara": "hero"
     },
     "image": "sns/images/tips-ramen-lid.png"
+  },
+  {
+    "id": "guide",
+    "text": "「韓国食品を食べてみたいけど、近くにお店がない…」という方へ。\n\n通販で買うときの送料・クール便の注意点や、カルディ・業務スーパーなど身近なお店のことを、やさしくまとめました♪\n\n▼くわしくはこちら\n{url}\n#韓国食品 #韓国グルメ",
+    "url": "https://fujima-droid.github.io/nyamnyam-log/guide.html",
+    "card": {
+      "label": "買い方ガイド",
+      "title": "韓国食品は\nどこで買える？",
+      "chara": "hero"
+    },
+    "image": "sns/images/guide.png"
+  },
+  {
+    "id": "kimchi-guide",
+    "text": "韓国ドラマで、みんなで白菜にヤンニョムをぬるシーン。\nあれは「キムジャン」という行事で、ユネスコの無形文化遺産にもなっています。\n\n韓国のキムチと日本のキムチのちがい、選び方をまとめました。\n\n▼くわしくはこちら\n{url}\n#キムチ #韓国ドラマ",
+    "url": "https://fujima-droid.github.io/nyamnyam-log/kimchi-guide.html",
+    "card": {
+      "label": "選び方",
+      "title": "韓国のキムチと\n日本のキムチのちがい",
+      "chara": "hero"
+    },
+    "image": "sns/images/kimchi-guide.png"
   }
 ]
