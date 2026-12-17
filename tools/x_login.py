@@ -15,7 +15,7 @@ CID = os.environ["X_CLIENT_ID"]
 CSEC = os.environ["X_CLIENT_SECRET"]
 # X に登録済みのサイトURLに戻り、サイトのページが自動でこのパソコン(127.0.0.1:8765)へ転送する
 REDIRECT = "https://fujima-droid.github.io/nyamnyam-log/"
-SCOPE = "tweet.read tweet.write users.read offline.access"
+SCOPE = "tweet.read tweet.write users.read media.write offline.access"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 verifier = secrets.token_urlsafe(64)

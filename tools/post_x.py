@@ -70,16 +70,46 @@ if need_metrics:
 if not todo:
     sys.exit(0)
 
-# 2) 投稿（URLなし：料金が安いため。config.json の x_include_url で切りかえ）
+# 2) 投稿
+#   - リンク: config.json の x_include_url が true なら付ける。本文の {url} の位置に入れる（なければ末尾）。
+#   - 画像: item["image"] があればアップロードして付ける（media.write の権限がなければ画像なしで投稿）。
 item = todo[0]
 cfg = json.loads((ROOT / "config.json").read_text())
-with_url = cfg.get("x_include_url", False) and item.get("url")
-text = item["text"] + ("\n" + item["url"] if with_url else "")
-r = requests.post("https://api.x.com/2/tweets",
-                  headers={"Authorization": f"Bearer {tok['access_token']}"},
-                  json={"text": text}, timeout=30)
+url = item.get("url", "") if cfg.get("x_include_url", False) else ""
+text = item["text"]
+if "{url}" in text:
+    if url:
+        text = text.replace("{url}", url)
+    else:  # リンクなしのときは「▼…」の行ごと消す
+        lines = text.split("\n")
+        i = lines.index("{url}")
+        del lines[i]
+        if i > 0 and lines[i - 1].startswith("▼"):
+            del lines[i - 1]
+        text = "\n".join(lines)
+elif url:
+    text += "\n" + url
+auth = {"Authorization": f"Bearer {tok['access_token']}"}
+body = {"text": text}
+img = item.get("image")
+if img and (ROOT / img).exists():
+    if "media.write" not in scope:
+        print("画像の権限(media.write)がないため、画像なしで投稿します")
+    else:
+        with open(ROOT / img, "rb") as fp:
+            mr = requests.post("https://api.x.com/2/media/upload", headers=auth,
+                               files={"media": (pathlib.Path(img).name, fp, "image/png")},
+                               data={"media_category": "tweet_image", "media_type": "image/png"}, timeout=60)
+        print("画像のアップロード:", mr.status_code, mr.text[:300])
+        if mr.status_code in (200, 201):
+            d = mr.json().get("data", mr.json())
+            mid = d.get("id") or d.get("media_id_string")
+            if mid:
+                body["media"] = {"media_ids": [str(mid)]}
+r = requests.post("https://api.x.com/2/tweets", headers=auth, json=body, timeout=30)
 print(r.status_code, r.text)
 if r.status_code not in (200, 201):
     sys.exit(1)
-posted.append({"id": item["id"], "tweet_id": r.json()["data"]["id"]})
+posted.append({"id": item["id"], "tweet_id": r.json()["data"]["id"],
+               "image": "media" in body, "url": bool(url)})
 posted_path.write_text(json.dumps(posted, ensure_ascii=False, indent=2) + "\n")
